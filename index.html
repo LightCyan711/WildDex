@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildDex - 멸종위기 동물 도감</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 헤더 -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <h1>WildDex</h1>
+                    <span class="tagline">멸종위기 동물 도감</span>
+                </div>
+                <!-- PC용 헤더 네비게이션 -->
+                <nav class="header-nav">
+                    <a href="#" class="active" data-screen="home-screen"><i class="fas fa-home"></i> 홈</a>
+                    <a href="#" data-screen="dex-screen"><i class="fas fa-book"></i> 도감</a>
+                    <a href="#" data-screen="camera-screen"><i class="fas fa-camera"></i> 카메라</a>
+                    <a href="#" data-screen="my-dex-screen"><i class="fas fa-heart"></i> 내 도감</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- ===== 홈 화면 ===== -->
+            <section id="home-screen" class="screen active">
+                <!-- 검색 영역 -->
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="동물 이름으로 검색...">
+                        <button class="voice-btn" title="음성 검색">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 필터 영역 -->
+                <div class="filter-section">
+                    <div class="filter-scroll">
+                        <button class="filter-btn active" data-filter="all">전체</button>
+                        <button class="filter-btn" data-filter="asia">아시아</button>
+                        <button class="filter-btn" data-filter="africa">아프리카</button>
+                        <button class="filter-btn" data-filter="america">아메리카</button>
+                        <button class="filter-btn" data-filter="europe">유럽</button>
+                        <button class="filter-btn" data-filter="oceania">오세아니아</button>
+                        <button class="filter-btn" data-filter="arctic">극지방</button>
+                    </div>
+                    <div class="filter-scroll">
+                        <button class="grade-btn" data-grade="all">전체 등급</button>
+                        <button class="grade-btn cr" data-grade="CR">CR 위급</button>
+                        <button class="grade-btn en" data-grade="EN">EN 위기</button>
+                        <button class="grade-btn vu" data-grade="VU">VU 취약</button>
+                        <button class="grade-btn nt" data-grade="NT">NT 준위협</button>
+                    </div>
+                </div>
+
+                <!-- 오늘의 동물 -->
+                <div class="today-animal-section">
+                    <h2><i class="fas fa-star"></i> 오늘의 동물</h2>
+                    <div class="today-card" id="today-animal-card">
+                        <div class="today-image">
+                            <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400" alt="아무르 호랑이">
+                            <span class="grade-badge cr">CR</span>
+                        </div>
+                        <div class="today-info">
+                            <h3>아무르 호랑이</h3>
+                            <p class="scientific-name">Panthera tigris altaica</p>
+                            <p class="short-desc">시베리아의 숲을 지키는 최대 고양잇과 동물</p>
+                            <div class="today-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> 러시아, 중국</span>
+                                <span><i class="fas fa-users"></i> 약 500마리</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 도감 리스트 -->
+                <div class="dex-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-book-open"></i> 도감 탐색</h2>
+                        <span class="animal-count" id="animal-count">12종</span>
+                    </div>
+                    <div class="dex-grid" id="dex-grid">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                </div>
+
+                <!-- 퀴즈 미션 배너 -->
+                <div class="quiz-banner" onclick="showScreen('quiz-screen')">
+                    <div class="quiz-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="quiz-text">
+                        <h3>오늘의 퀴즈</h3>
+                        <p>3문제 도전하고 도감 레벨업!</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </section>
+
+            <!-- ===== 도감 화면 ===== -->
+            <section id="dex-screen" class="screen">
+                <div class="screen-header">
+                    <h2><i class="fas fa-atlas"></i> 전체 도감</h2>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon cr"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="cr-count">0</span>
+                            <span class="stat-label">위급 (CR)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon en"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="en-count">0</span>
+                            <span class="stat-label">위기 (EN)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon vu"><i class="fas fa-exclamation"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="vu-count">0</span>
+                            <span class="stat-label">취약 (VU)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full-dex-grid" id="full-dex-grid">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+            </section>
+
+            <!-- ===== 카메라 화면 ===== -->
+            <section id="camera-screen" class="screen">
+                <div class="screen-header">
+                    <h2><i class="fas fa-camera"></i> 동물 인식</h2>
+                </div>
+
+                <div class="camera-container">
+                    <div class="camera-preview" id="camera-preview">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                        <div class="camera-overlay">
+                            <div class="scan-frame"></div>
+                            <p>동물을 프레임 안에 맞춰주세요</p>
+                        </div>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button class="camera-btn gallery" id="gallery-btn">
+                            <i class="fas fa-images"></i>
+                            <span>갤러리</span>
+                        </button>
+                        <button class="camera-btn capture" id="capture-btn">
+                            <i class="fas fa-circle"></i>
+                        </button>
+                        <button class="camera-btn switch" id="switch-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>전환</span>
+                        </button>
+                    </div>
+
+                    <input type="file" id="file-input" accept="image/*" style="display:none;">
+                </div>
+
+                <!-- AI 인식 결과 -->
+                <div class="recognition-result" id="recognition-result" style="display:none;">
+                    <div class="result-header">
+                        <h3><i class="fas fa-robot"></i> AI 인식 결과</h3>
+                        <span class="ai-badge">추정</span>
+                    </div>
+                    <div class="result-content">
+                        <img id="result-image" src="" alt="인식된 이미지">
+                        <div class="result-info">
+                            <h4 id="result-name">-</h4>
+                            <p id="result-scientific">-</p>
+                            <div class="confidence">
+                                <span>신뢰도:</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidence-fill"></div>
+                                </div>
+                                <span id="confidence-text">--%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-secondary" onclick="resetCamera()">다시 촬영</button>
+                        <button class="btn-primary" id="view-detail-btn">상세 보기</button>
+                    </div>
+                    <p class="disclaimer">
+                        <i class="fas fa-info-circle"></i>
+                        AI 결과는 추정치이며, 정확한 정보는 전문가 확인이 필요합니다.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== 내 도감 화면 ===== -->
+            <section id="my-dex-screen" class="screen">
+                <div class="screen-header">
+                    <h2><i class="fas fa-heart"></i> 내 도감</h2>
+                </div>
+
+                <!-- 수집 현황 -->
+                <div class="collection-stats">
+                    <div class="collection-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="circle-bg"/>
+                            <circle cx="50" cy="50" r="45" class="circle-progress" id="collection-progress"/>
+                        </svg>
+                        <div class="collection-text">
+                            <span class="collection-number" id="collected-count">0</span>
+                            <span class="collection-label">/ 12</span>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>도감 수집 현황</h3>
+                        <p>관심 동물을 등록하고 도감을 완성해보세요!</p>
+                    </div>
+                </div>
+
+                <!-- 관심 동물 리스트 -->
+                <div class="my-animals-section">
+                    <h3><i class="fas fa-star"></i> 관심 동물</h3>
+                    <div class="my-animals-grid" id="my-animals-grid">
+                        <div class="empty-state" id="empty-favorites">
+                            <i class="fas fa-heart-broken"></i>
+                            <p>아직 관심 등록한 동물이 없어요</p>
+                            <button class="btn-primary" onclick="showScreen('home-screen')">도감 둘러보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 퀴즈 기록 -->
+                <div class="quiz-history">
+                    <h3><i class="fas fa-trophy"></i> 퀴즈 기록</h3>
+                    <div class="quiz-stats">
+                        <div class="quiz-stat">
+                            <span class="quiz-stat-number" id="quiz-total">0</span>
+                            <span class="quiz-stat-label">총 도전</span>
+                        </div>
+                        <div class="quiz-stat">
+                            <span class="quiz-stat-number" id="quiz-correct">0</span>
+                            <span class="quiz-stat-label">정답</span>
+                        </div>
+                        <div class="quiz-stat">
+                            <span class="quiz-stat-number" id="quiz-streak">0</span>
+                            <span class="quiz-stat-label">연속 정답</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 상세 화면 ===== -->
+            <section id="detail-screen" class="screen">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                
+                <div class="detail-hero" id="detail-hero">
+                    <img id="detail-image" src="" alt="">
+                    <div class="detail-hero-overlay">
+                        <span class="grade-badge" id="detail-grade">CR</span>
+                        <button class="favorite-btn" id="detail-favorite">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="detail-content">
+                    <div class="detail-header">
+                        <h1 id="detail-name">-</h1>
+                        <p class="scientific-name" id="detail-scientific">-</p>
+                    </div>
+
+                    <!-- AI 요약 -->
+                    <div class="detail-section ai-summary">
+                        <h3><i class="fas fa-robot"></i> AI 3줄 요약</h3>
+                        <div class="summary-box" id="detail-summary">
+                            <p>-</p>
+                        </div>
+                        <p class="ai-disclaimer">
+                            <i class="fas fa-info-circle"></i> 
+                            AI가 생성한 요약입니다. 정확한 정보는 출처를 확인해주세요.
+                        </p>
+                    </div>
+
+                    <!-- 기본 정보 -->
+                    <div class="detail-section">
+                        <h3><i class="fas fa-info-circle"></i> 기본 정보</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">분류</span>
+                                <span class="info-value" id="detail-class">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">멸종위기 등급</span>
+                                <span class="info-value" id="detail-status">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">개체 수</span>
+                                <span class="info-value" id="detail-population">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">수명</span>
+                                <span class="info-value" id="detail-lifespan">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 서식지 -->
+                    <div class="detail-section">
+                        <h3><i class="fas fa-map-marked-alt"></i> 서식지</h3>
+                        <div class="habitat-map" id="habitat-map">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/World_map_blank_without_borders.svg" alt="세계 지도" class="world-map">
+                            <div class="habitat-markers" id="habitat-markers"></div>
+                        </div>
+                        <p class="habitat-text" id="detail-habitat">-</p>
+                        <p class="location-disclaimer">
+                            <i class="fas fa-shield-alt"></i>
+                            밀렵 방지를 위해 정확한 좌표 대신 국가/대륙 수준으로 표시합니다.
+                        </p>
+                    </div>
+
+                    <!-- 위협 요인 -->
+                    <div class="detail-section threats">
+                        <h3><i class="fas fa-exclamation-triangle"></i> 위협 요인</h3>
+                        <div class="threats-list" id="detail-threats">
+                            <!-- 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <!-- 우리가 할 수 있는 일 -->
+                    <div class="detail-section actions">
+                        <h3><i class="fas fa-hand-holding-heart"></i> 우리가 할 수 있는 일</h3>
+                        <div class="action-checklist" id="detail-actions">
+                            <!-- 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <!-- 출처 -->
+                    <div class="detail-section sources">
+                        <h3><i class="fas fa-link"></i> 출처 및 참고자료</h3>
+                        <ul class="sources-list" id="detail-sources">
+                            <li><a href="https://www.iucnredlist.org/" target="_blank">IUCN Red List</a></li>
+                            <li><a href="https://www.worldwildlife.org/" target="_blank">World Wildlife Fund</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 퀴즈 화면 ===== -->
+            <section id="quiz-screen" class="screen">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2><i class="fas fa-brain"></i> 오늘의 퀴즈</h2>
+                        <div class="quiz-progress">
+                            <span id="quiz-current">1</span> / <span id="quiz-total-q">3</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-card">
+                        <div class="quiz-image">
+                            <img id="quiz-image" src="" alt="퀴즈 이미지">
+                        </div>
+                        <div class="quiz-question" id="quiz-question">
+                            이 동물의 이름은 무엇일까요?
+                        </div>
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-result" id="quiz-result" style="display:none;">
+                        <div class="result-icon" id="result-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 id="result-title">정답입니다!</h3>
+                        <p id="result-desc">대단해요! 다음 문제로 넘어갈까요?</p>
+                        <button class="btn-primary" id="next-quiz-btn">다음 문제</button>
+                    </div>
+
+                    <div class="quiz-complete" id="quiz-complete" style="display:none;">
+                        <div class="complete-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2>퀴즈 완료!</h2>
+                        <div class="score-display">
+                            <span class="score-number" id="final-score">3</span>
+                            <span class="score-label">/ 3 정답</span>
+                        </div>
+                        <p>멸종위기 동물에 대해 더 알아가고 있어요!</p>
+                        <button class="btn-primary" onclick="showScreen('home-screen')">홈으로 돌아가기</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 하단 네비게이션 -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="home-screen">
+                <i class="fas fa-home"></i>
+                <span>홈</span>
+            </button>
+            <button class="nav-item" data-screen="dex-screen">
+                <i class="fas fa-book"></i>
+                <span>도감</span>
+            </button>
+            <button class="nav-item" data-screen="camera-screen">
+                <i class="fas fa-camera"></i>
+                <span>카메라</span>
+            </button>
+            <button class="nav-item" data-screen="my-dex-screen">
+                <i class="fas fa-heart"></i>
+                <span>내 도감</span>
+            </button>
+        </nav>
+
+        <!-- 알림 토스트 -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">저장되었습니다</span>
+        </div>
+
+        <!-- 개인정보 보호 안내 모달 -->
+        <div class="modal" id="privacy-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-shield-alt"></i> 개인정보 보호 안내</h3>
+                    <button class="modal-close" onclick="closeModal('privacy-modal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <ul class="privacy-list">
+                        <li><i class="fas fa-check"></i> 업로드 사진의 위치 메타데이터는 자동 제거됩니다.</li>
+                        <li><i class="fas fa-check"></i> 얼굴이 감지되면 자동으로 블러 처리됩니다.</li>
+                        <li><i class="fas fa-check"></i> 사진은 로컬에만 저장되며 서버에 전송되지 않습니다.</li>
+                        <li><i class="fas fa-check"></i> 익명 ID로 최소한의 정보만 저장됩니다.</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" onclick="closeModal('privacy-modal')">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
